@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CrestHub - Campus Collaboration</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">CrestHub</div>
+    <button class="nav-btn" onclick="showLogin()">Login</button>
+  </nav>
+
+  <!-- HOMEPAGE HERO -->
+  <section id="homePage" class="hero">
+    <div class="glass-card">
+      <h1>Your Campus Collaboration Starts Here</h1>
+      <p>Connect with students, share ideas, and collaborate on exciting campus projects.</p>
+      <button class="primary-btn" onclick="showLogin()">Get Started</button>
+    </div>
+  </section>
+
+  <!-- MAIN DASHBOARD -->
+  <section id="mainApp" class="app-container hidden">
+    <h1 class="page-title">Welcome to CrestHub</h1>
+
+    <button id="addIdeaBtn" class="primary-btn" onclick="toggleForm()">+ Post New Idea</button>
+
+    <!-- IDEA FORM -->
+    <div id="ideaForm" class="card hidden">
+      <h3>Create New Project Idea</h3>
+
+      <input id="title" class="input" placeholder="Project Title" />
+      <textarea id="desc" class="textarea" placeholder="Project Description"></textarea>
+      <input id="skills" class="input" placeholder="Skills Needed (comma separated)" />
+
+      <select id="status" class="input">
+        <option value="Idea">Idea</option>
+        <option value="Ongoing">Ongoing</option>
+      </select>
+
+      <button class="primary-btn" onclick="addIdea()">Submit</button>
+    </div>
+
+    <h2 style="margin-top:30px;">All Ideas</h2>
+    <div id="ideasContainer"></div>
+  </section>
+
+  <!-- LOGIN MODAL -->
+  <div id="loginSection" class="modal hidden">
+    <div class="modal-content">
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Log in to continue</p>
+  
+      <input id="usernameInput" class="input" placeholder="Enter your name" />
+  
+      <div class="modal-buttons">
+        <button class="primary-btn" onclick="login()">Login</button>
+        <button class="close-btn" onclick="hideLogin()">Close</button>
+      </div>
+    </div>
+  </div>  
+
+  <script src="script.js"></script>
+</body>
+</html>
